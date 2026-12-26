@@ -1,5 +1,6 @@
-.gradle
-.settings
+.gradle/
+.idea/
+.settings/
 bin/
 build/
 eclipse/
@@ -7,11 +8,6 @@ logs/
 .classpath
 .project
 build.number
-<<<<<<< HEAD
 .DS_Store
 run/
 .vscode/
-=======
-run
-.vscode
->>>>>>> 5ceb4d71bc4382c6d7021bd52f926a62dcac2096

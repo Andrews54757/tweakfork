@@ -1,0 +1,38 @@
+import java.util.regex.Pattern
+
+// Keep source names, reflective lookups and mixin descriptors together on 26.x.
+def rename = { String from, String to ->
+    if (from == to) {
+        return
+    }
+    def pattern = { String token ->
+        '(?<![A-Za-z0-9_])' + Pattern.quote(token) + (token.endsWith('(') ? '' : '(?![A-Za-z0-9_])')
+    }
+    stonecutter.replacements.regex(true) {
+        replace(pattern(from), to, pattern(to), from)
+    }
+}
+
+def pairs = { String name ->
+    rootProject.file('gradle/mojang-' + name + '.txt').readLines().collect { it.tokenize() }
+}
+
+def classes = pairs('classes')
+classes.each { from, to ->
+    rename(from, to)
+    if (from.endsWith('.*')) {
+        return
+    }
+    stonecutter.replacements.string(true) {
+        replace('L' + from.replace('.', '/') + ';', 'L' + to.replace('.', '/') + ';')
+    }
+}
+classes.each { from, to -> rename(from.tokenize('.').last(), to.tokenize('.').last()) }
+pairs('members').each { from, to -> rename(from, to) }
+
+def minecraftVersion = stonecutter.current.version
+if (stonecutter.eval(minecraftVersion, '>=26.3')) {
+    rename('KEY_EQUAL', 'KEY_EQUALS')
+    rename('fi.dy.masa.malilib.util.KeyCodes', 'fi.dy.masa.malilib.util.input.KeyCodes')
+    rename('com.mojang.blaze3d.buffers.GpuBufferSlice', 'com.mojang.renderpearl.api.buffers.GpuBufferSlice')
+}

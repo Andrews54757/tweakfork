@@ -1,0 +1,52 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.github.andrews54757.tweakfork.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MixinClientPlayNetworkHandler",
+    "MixinClientPlayerEntity",
+    "MixinConfigs",
+    "MixinEntity",
+    "MixinEntityRenderDispatcher",
+    "MixinGuiConfigs",
+    "MixinInteractionManager",
+    "MixinMouse",
+    "MixinPhantomSpawner",
+    "MixinPlacementTweaks",
+    "MixinStructureRenderer",
+    "MixinWidgetConfigOption",
+    "MixinWindow",
+    "MixinWorld",
+    //? if >=1.21 {
+    "MixinEntityDataManager",
+    "MixinGeneric",
+    "MixinRenderTweaks",
+    //? } else {
+    /*
+    "MixinRegion",
+    "MixinRaycast",
+    "MixinPiston",
+    "MixinParticles",
+    "MixinBlockEntities",
+    */
+    //? }
+    //? if <1.19 {
+    /* "MixinBossBarHud", */
+    //? }
+    //? if <1.17 {
+    /* "MixinInGameHud", */
+    //? }
+    //? if <1.15 {
+    /* "ChestAccess", */
+    //? }
+    //? if >=26.1 {
+    /* "MixinClock", */
+    //? }
+    "block.MixinChestBlock",
+    "render.MixinEntityRenderer"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

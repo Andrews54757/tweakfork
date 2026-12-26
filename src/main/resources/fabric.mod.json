@@ -1,39 +1,20 @@
 {
-	"schemaVersion": 1,
-	"id": "tweakeroo",
-	"name": "Tweakeroo",
-	"version": "${mod_version}",
-
-	"description": "Adds a bunch of configurable client-side tweaks",
-	"authors": [
-		"masa"
-	],
-	"contact": {
-		"homepage": "https://www.curseforge.com/minecraft/mc-mods/tweakeroo",
-		"issues": "https://github.com/maruohon/tweakeroo/issues",
-		"sources": "https://github.com/maruohon/tweakeroo",
-		"twitter": "https://twitter.com/maruohon",
-		"discord": "https://discordapp.com/channels/211786369951989762/453662800460644354/"
-	},
-
-	"license": "LGPLv3",
-	"icon": "assets/tweakeroo/icon.png",
-	"environment": "client",
-	"entrypoints": {
-		"main": [
-			"fi.dy.masa.tweakeroo.Tweakeroo"
-		],
-		"modmenu": [
-			"fi.dy.masa.tweakeroo.compat.modmenu.ModMenuImpl"
-		]
-	},
-
-	"mixins": [
-		"mixins.tweakeroo.json"
-	],
-
-	"depends": {
-		"minecraft": "1.21.4",
-		"malilib": ">=0.23.1"
-	}
+  "schemaVersion": 1,
+  "id": "tweakfork",
+  "name": "Tweakfork",
+  "version": "${version}",
+  "description": "Andrew's placement, rendering, container and input additions for Tweakeroo.",
+  "authors": ["Andrews54757", "Tweakfork contributors"],
+  "contact": { "sources": "https://github.com/Andrews54757/tweakfork" },
+  "license": "LGPL-3.0-only",
+  "environment": "client",
+  "entrypoints": { "client": ["com.github.andrews54757.tweakfork.Tweakfork"] },
+  "mixins": ["tweakfork.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=${javaVersion}",
+    "malilib": ">=${malilib}",
+    "tweakeroo": "${tweakeroo}"
+  }
 }
