@@ -1,0 +1,65 @@
+import org.apache.tools.ant.filters.StripJavaComments
+
+def minecraftVersion = stonecutter.current.version
+def javaVersion = stonecutter.eval(minecraftVersion, '>=26.1') ? 25 : 21
+
+group = 'com.github.andrews54757'
+version = mod_version
+base.archivesName = "tweakfork-fabric-$minecraftVersion"
+
+repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        url = 'https://maven.bawnorton.com/releases'
+        content { includeGroup 'com.github.bawnorton.mixinsquared' }
+    }
+    maven {
+        url = 'https://maven.fallenbreath.me/releases'
+        content { includeGroup 'me.fallenbreath' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:$minecraftVersion"
+    include(implementation('com.github.bawnorton.mixinsquared:mixinsquared-fabric:0.3.9'))
+
+    // Development runs do not load Tweakeroo's nested dependency.
+    if (project.hasProperty('conditional_mixin_version')) {
+        runtimeOnly "me.fallenbreath:conditional-mixin-fabric:$conditional_mixin_version"
+    }
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVersion
+}
+
+processResources {
+    def metadata = [
+        version: mod_version,
+        minecraft: findProperty('minecraft_range') ?: minecraftVersion,
+        loader: fabric_loader_version,
+        malilib: malilib_version,
+        tweakeroo: tweakeroo_version,
+        javaVersion: javaVersion
+    ]
+    inputs.properties(metadata)
+    filesMatching('fabric.mod.json') {
+        expand metadata
+    }
+    filesMatching('*.mixins.json5') {
+        filter(StripJavaComments)
+        name = name.replace('.json5', '.json')
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE.txt')) {
+        rename { 'LICENSE_tweakfork.txt' }
+    }
+}

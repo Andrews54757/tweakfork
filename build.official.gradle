@@ -1,0 +1,14 @@
+plugins {
+    id 'dev.kikugie.stonecutter'
+    id 'net.fabricmc.fabric-loom'
+}
+
+apply from: rootProject.file('gradle/common.gradle')
+apply from: rootProject.file('gradle/mojang.gradle')
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:$fabric_loader_version"
+    implementation "maven.modrinth:malilib:$malilib_version"
+    implementation "maven.modrinth:tweakeroo:$tweakeroo_version"
+    runtimeOnly "net.fabricmc.fabric-api:fabric-api:$fabric_api_version"
+}

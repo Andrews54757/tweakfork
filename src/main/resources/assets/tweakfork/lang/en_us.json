@@ -1,0 +1,23 @@
+{
+  "tweakfork.gui.button.item_list.clear_cache": "Clear Cache",
+  "tweakfork.gui.button.hover.item_list.write_hold_shift_for_csv": "Hold shift to write in CSV format",
+  "tweakfork.gui.button.item_list.clear_ignored": "Clear Ignored",
+  "tweakfork.gui.button.item_list.clear_selected": "Clear Selected",
+  "tweakfork.gui.button.item_list.write_to_file": "Write to File",
+  "tweakfork.gui.button.item_list.scan_toggle": "Scanner: %s",
+  "tweakfork.gui.button.item_list.render_counts_toggle": "Counts Render: %s",
+  "tweakfork.gui.button.item_list.ignore": "Ignore",
+  "tweakfork.label.weather_override_mode.clear": "Clear",
+  "tweakfork.label.weather_override_mode.thunder": "Thunder",
+  "tweakfork.label.weather_override_mode.rain": "Rain",
+  "tweakfork.label.weather_override_mode.raining_thunder": "RainingThunder",
+  "tweakfork.gui.label.item_list.abbr.shulker_box": "SB",
+  "tweakfork.gui.label.item_list.title.item": "Item",
+  "tweakfork.gui.label.item_list.title.total": "Total",
+  "tweakfork.gui.label.item_list.title.boxes": "Boxes",
+  "tweakfork.gui.label.item_list.title.containers": "Containers",
+  "tweakfork.message.cache_cleared": "Cache cleared",
+  "tweakfork.message.afk_detected": "§6!! WARNING§r - AFK action running in %s seconds !!§r",
+  "tweakfork.message.item_list_written_to_file": "Item list written to file",
+  "tweakfork.hotkeys": "Tweakfork"
+}

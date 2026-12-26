@@ -1,0 +1,43 @@
+// Package and member renames across the early Yarn mapping sets.
+def minecraftVersion = stonecutter.current.version
+
+def yarnNames = { String range, Map<String, String> table ->
+    if (!stonecutter.eval(minecraftVersion, range)) {
+        return
+    }
+    table.each { from, to ->
+        stonecutter.replacements.string(true) { replace(from, to) }
+    }
+}
+
+yarnNames('<1.19', [
+    'org.joml.Matrix4f': 'net.minecraft.util.math.Matrix4f',
+    'getPositionColorProgram': 'getPositionColorShader'
+])
+
+yarnNames('<1.18', [
+    'net.minecraft.world.spawner.PhantomSpawner': 'net.minecraft.world.gen.PhantomSpawner',
+    'getPositionMatrix()': 'getModel()'
+])
+
+yarnNames('<1.17', [
+    'VertexFormat.DrawMode.DEBUG_LINES': 'org.lwjgl.opengl.GL11.GL_LINES',
+    'VertexFormat.DrawMode.QUADS': 'org.lwjgl.opengl.GL11.GL_QUADS'
+])
+
+yarnNames('<1.16', [
+    'net.minecraft.screen.ScreenHandlerType': 'net.minecraft.container.ContainerType',
+    'net/minecraft/screen/ScreenHandlerType': 'net/minecraft/container/ContainerType',
+    'ScreenHandlerType': 'ContainerType',
+    'OpenScreenS2CPacket': 'OpenContainerS2CPacket',
+    'CloseHandledScreenC2SPacket': 'GuiCloseC2SPacket',
+    'onBlockEvent': 'onBlockAction',
+    'onOpenScreen': 'onOpenContainer',
+    'isSpaceEmpty(': 'doesNotCollide(',
+    'RaycastContext': 'RayTraceContext'
+])
+
+yarnNames('<1.15', [
+    'com.mojang.blaze3d.systems.RenderSystem': 'com.mojang.blaze3d.platform.GlStateManager',
+    'RenderSystem.': 'GlStateManager.'
+])
